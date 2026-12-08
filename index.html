@@ -3,149 +3,221 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bus System Mbeya - Safari Salama</title>
+<title>Bus System - Dashboard Kamili | Mikoa Tanzania</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#f4f6fb;color:#222}
-header{background:#0b2a5b;color:white;padding:18px 15px;position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center}
-header b{font-size:20px}
-header span{font-size:13px;background:#ffb703;color:#111;padding:5px 10px;border-radius:20px;font-weight:bold}
-.hero{background:linear-gradient(135deg,#0b2a5b,#1470d1);color:white;padding:40px 18px;text-align:center}
-.hero h1{font-size:32px;line-height:1.2}
-.hero p{margin:12px 0 20px;opacity:.9}
-.hero a{background:#ffb703;color:#111;padding:13px 22px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block}
-.box{max-width:1000px;margin:auto;padding:15px}
-.card{background:white;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 3px 12px rgba(0,0,0,.08)}
-h2{margin:12px 0 5px;color:#0b2a5b}
-h3{color:#0b2a5b;margin-bottom:6px}
-.flex{display:flex;gap:12px;flex-wrap:wrap}
-.flex .card{flex:1;min-width:140px;text-align:center}
-.flex .card b{font-size:22px;display:block;color:#1470d1}
-input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
-.btn{background:#0b2a5b;color:white;border:none;padding:15px;width:100%;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
-.btn-yellow{background:#ffb703;color:#111}
-.route{display:flex;justify-content:space-between;align-items:center;background:white;padding:16px;border-radius:14px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.07)}
-.route b{font-size:17px}
-.price{color:#0b2a5b;font-weight:bold;font-size:18px}
-.tag{background:#e8f0ff;color:#0b2a5b;padding:4px 8px;border-radius:20px;font-size:12px}
-.badge{background:#e6ffe9;color:#0a7a2a;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.schedule{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}
-.schedule th{background:#0b2a5b;color:white;padding:12px;text-align:left}
-.schedule td{padding:12px;border-bottom:1px solid #eee}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gallery div{height:120px;border-radius:14px;display:flex;align-items:flex-end;padding:12px;color:white;font-weight:bold;font-size:15px}
-.g1{background:linear-gradient(135deg,#0b2a5b,#1470d1)}
-.g2{background:linear-gradient(135deg,#ff7a00,#ffb703)}
-.g3{background:linear-gradient(135deg,#0a7a2a,#25d366)}
-.g4{background:linear-gradient(135deg,#6a00ff,#ff00aa)}
-.review{background:#fff8e1;border-left:5px solid #ffb703;padding:14px;border-radius:10px;margin:10px 0}
-footer{background:#0b2a5b;color:white;text-align:center;padding:25px 15px;margin-top:20px}
-footer p{opacity:.8;font-size:13px;margin-top:8px}
+body{background:#eef1f7;display:flex;min-height:100vh}
+.sidebar{width:250px;background:linear-gradient(180deg,#0b2a5b,#0f4aa8,#00b894);color:white;padding:20px;position:fixed;height:100vh;overflow:auto}
+.sidebar h2{font-size:22px;margin-bottom:5px}
+.sidebar p{font-size:12px;opacity:.8;margin-bottom:20px}
+.sidebar a{display:block;color:white;text-decoration:none;padding:12px;border-radius:10px;margin:5px 0;cursor:pointer}
+.sidebar a:hover,.sidebar a.active{background:rgba(255,255,255,.2);font-weight:bold}
+.main{flex:1;margin-left:250px;padding:20px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;background:white;padding:16px 20px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.top input{padding:10px;border:1px solid #ddd;border-radius:20px;width:260px}
+.top b{background:#ffb703;padding:8px 14px;border-radius:20px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.card{background:white;padding:18px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card small{color:#777}
+.card h3{font-size:26px;margin:6px 0}
+.c1{border-top:5px solid #0f4aa8}.c2{border-top:5px solid #00b894}.c3{border-top:5px solid #ffb703}.c4{border-top:5px solid #ff4757}
+.section{background:white;padding:20px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:18px;display:none}
+.section.active{display:block}
+h2{color:#0b2a5b;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-size:14px}
+.btn{background:#0f4aa8;color:white;border:none;padding:13px 18px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%}
+.btn-green{background:#00b894}.btn-yellow{background:#ffb703;color:#111}.btn-red{background:#ff4757}.btn-small{padding:8px 12px;width:auto;font-size:13px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th{background:#0b2a5b;color:white;padding:11px;text-align:left}
+td{padding:11px;border-bottom:1px solid #eee}
+.badge{padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.green{background:#d4f8e8;color:#0a7a2a}.yellow{background:#fff3c4;color:#8a6d00}.red{background:#ffe0e3;color:#c00}.blue{background:#e0ecff;color:#0b2a5b}
+.route{border:1px solid #eee;border-radius:14px;padding:15px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.seat{display:inline-block;width:38px;height:38px;line-height:38px;text-align:center;border-radius:8px;margin:3px;cursor:pointer;font-size:13px;font-weight:bold;border:1px solid #ddd}
+.seat.free{background:#e8f7ff}.seat.taken{background:#ff4757;color:white}.seat.selected{background:#00b894;color:white}
+.progress{height:10px;background:#eee;border-radius:20px;overflow:hidden;margin:8px 0}
+.progress div{height:100%;background:#00b894}
+.notice{background:#fff8e1;border-left:5px solid #ffb703;padding:14px;border-radius:10px;margin:10px 0}
+.flex{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:800px){.sidebar{display:none}.main{margin-left:0}.cards,.grid2,.grid3{grid-template-columns:1fr 1fr}.top input{width:100%}}
 </style>
 </head>
 <body>
 
-<header><b>🚌 BUS SYSTEM</b><span>MBEYA • TANZANIA</span></header>
-
-<div class="hero">
-<h1>Safari Salama, Starehe & Kwa Wakati</h1>
-<p>Book tiketi yako online kwa dakika 1 tu. Bila foleni, bila stress.</p>
-<a href="#book">BOOK TIKETI SASA ↓</a>
+<!-- SIDEBAR -->
+<div class="sidebar">
+<h2>🚌 BUS SYSTEM</h2><p>Mbeya • Tanzania • Dashboard</p>
+<a class="active" onclick="show('dashboard',this)">🏠 Dashboard</a>
+<a onclick="show('booking',this)">🎫 Book Tiketi</a>
+<a onclick="show('routes',this)">🛣️ Njia & Bei</a>
+<a onclick="show('schedule',this)">🕒 Ratiba</a>
+<a onclick="show('fleet',this)">🚌 Mabasi (Fleet)</a>
+<a onclick="show('drivers',this)">👨‍✈️ Madereva</a>
+<a onclick="show('passengers',this)">👥 Abiria</a>
+<a onclick="show('tickets',this)">🧾 Tiketi Zangu</a>
+<a onclick="show('payment',this)">💳 Malipo</a>
+<a onclick="show('tracking',this)">📍 Fuatilia Basi</a>
+<a onclick="show('parcel',this)">📦 Mizigo / Parcel</a>
+<a onclick="show('report',this)">📊 Ripoti</a>
+<a onclick="show('settings',this)">⚙️ Mipangilio</a>
+<br><div style="background:rgba(255,255,255,.15);padding:14px;border-radius:12px"><b>📞 Huduma</b><br><small>Saa 24 • Kila Siku<br>Ofisi: Mbeya Mjini</small></div>
 </div>
 
-<div class="box">
+<div class="main">
+<div class="top"><div><b style="font-size:20px">Karibu, Bus System Mbeya</b><br><small>Leo: Jumanne • Hali ya Hewa: Nzuri • Mabasi 24 Sokoni</small></div><input placeholder="🔍 Tafuta tiketi, basi, dereva..."><b>● ONLINE</b></div>
 
-<!-- 1. TAKWIMU -->
-<div class="flex">
-<div class="card"><b>12,000+</b>Abiria Furahi</div>
-<div class="card"><b>28</b>Mabasi Sokoni</div>
-<div class="card"><b>15+</b>Miji Tunayofika</div>
+<!-- DASHBOARD -->
+<div id="dashboard" class="section active">
+<div class="cards">
+<div class="card c1"><small>💰 Mauzo ya Leo</small><h3>2,450,000 Tsh</h3><span class="badge green">▲ +18%</span></div>
+<div class="card c2"><small>🎫 Tiketi Zilouzwa</small><h3>142</h3><span class="badge blue">Kati ya 210</span></div>
+<div class="card c3"><small>🚌 Mabasi Sokoni</small><h3>24 / 28</h3><div class="progress"><div style="width:85%"></div></div><small>85% Active</small></div>
+<div class="card c4"><small>👥 Abiria Leo</small><h3>1,180</h3><span class="badge yellow">Safari 14</span></div>
+</div>
+<div class="grid2">
+<div class="card"><h2>🔥 Safari Zinazoenda Sasa</h2>
+<div class="route"><div><b>Mbeya → Dar es Salaam</b><br><small>06:00 • Basi T-123 • Dereva: Juma</small></div><span class="badge green">Njiani</span></div>
+<div class="route"><div><b>Mbeya → Iringa</b><br><small>07:00 • Basi T-456 • Dereva: Neema</small></div><span class="badge yellow">Inapakia</span></div>
+<div class="route"><div><b>Arusha → Mbeya</b><br><small>05:30 • Basi T-789</small></div><span class="badge green">Njiani</span></div>
+</div>
+<div class="card"><h2>📢 Taarifa Muhimu</h2>
+<div class="notice"><b>⚠️ Barabara Mbeya - Iringa</b><br>Ujenzi mdogo, basi linaweza chelewa dakika 15.</div>
+<div class="notice"><b>🎉 Ofa: Book Leo Pata 10% Off</b><br>Kwa safari za Mbeya - Dar, tumia code: <b>MBEYA10</b></div>
+<div class="notice"><b>🛡️ Usalama</b><br>Mabasi yote yamehakikiwa leo asubuhi.</div>
+</div>
+</div>
 </div>
 
-<!-- 2. TAFTA SAFARI -->
-<div class="card" id="book">
-<h2>🔍 Tafuta Safari Yako</h2>
-<p>Chagua unapotoka na unapoenda</p>
-<label>Kutoka</label>
-<select><option>Mbeya</option><option>Dar es Salaam</option><option>Iringa</option><option>Songwe</option><option>Arusha</option><option>Dodoma</option></select>
-<label>Kwenda</label>
-<select><option>Dar es Salaam</option><option>Mbeya</option><option>Iringa</option><option>Songwe</option><option>Morogoro</option></select>
-<label>Tarehe ya Safari</label>
-<input type="date">
-<label>Jina Lako Kamili</label>
-<input type="text" placeholder="Mfano: Juma Mwalimu">
-<label>Namba ya Simu</label>
-<input type="tel" placeholder="07XX XXX XXX">
-<button class="btn" onclick="alert('Hongera! Ombi lako limepokelewa. Tutakujulisha muda mfupi.')">TAFUTA & BOOK TIKETI →</button>
+<!-- BOOKING -->
+<div id="booking" class="section">
+<h2>🎫 Book Tiketi - Chagua Kiti</h2>
+<div class="grid2">
+<div><label>Kutoka</label><select id="from"><option>Mbeya</option><option>Dar es Salaam</option><option>Iringa</option><option>Arusha</option><option>Dodoma</option><option>Morogoro</option><option>Songwe</option><option>Mwanza</option></select>
+<label>Kwenda</label><select id="to"><option>Dar es Salaam</option><option>Mbeya</option><option>Iringa</option><option>Arusha</option><option>Dodoma</option><option>Morogoro</option></select>
+<label>Tarehe</label><input type="date">
+<label>Jina Kamili</label><input placeholder="Mfano: Juma Mwalimu">
+<label>Simu</label><input placeholder="07XX XXX XXX">
+<label>Aina ya Basi</label><select><option>Luxury - AC + Wifi</option><option>Semi Luxury</option><option>Coaster</option><option>VIP</option></select>
+<label>Idadi ya Abiria</label><input type="number" value="1" min="1">
+</div>
+<div><b>🪑 Chagua Kiti Chako (Bonyeza)</b><p><small>Kijani = Umechagua, Buluu = Wazi, Nyekundu = Kimeshachukuliwa</small></p><div id="seats"></div><br>
+<p>Jumla: <b id="total">45,000 Tsh</b></p>
+<button class="btn btn-green" onclick="alert('Hongera! Tiketi yako imehifadhiwa. Namba ya Tiketi: BS-'+Math.floor(Math.random()*90000+10000))">✅ THIBITISHA BOOKING</button><br><br>
+<button class="btn btn-yellow">💳 LIPA SASA - M-PESA / TIGO PESA / AIRTEL</button>
+</div>
+</div>
 </div>
 
-<!-- 3. NJIA ZETU -->
-<h2>🛣️ Njia Zetu Maarufu</h2>
+<!-- ROUTES -->
+<div id="routes" class="section"><h2>🛣️ Njia Zote za Mikoa & Bei</h2>
+<table><tr><th>Njia</th><th>Umbali</th><th>Muda</th><th>Bei</th><th>Hali</th><th></th></tr>
+<tr><td>Mbeya - Dar es Salaam</td><td>850 km</td><td>12h</td><td><b>45,000</b></td><td><span class="badge green">Nafasi</span></td><td><button class="btn btn-small" onclick="show('booking',document.querySelectorAll('.sidebar a')[1])">Book</button></td></tr>
+<tr><td>Mbeya - Arusha</td><td>700 km</td><td>11h</td><td><b>55,000</b></td><td><span class="badge green">Nafasi</span></td><td><button class="btn btn-small">Book</button></td></tr>
+<tr><td>Mbeya - Dodoma</td><td>480 km</td><td>8h</td><td><b>32,000</b></td><td><span class="badge yellow">Karibu Ijae</span></td><td><button class="btn btn-small">Book</button></td></tr>
+<tr><td>Mbeya - Mwanza</td><td>620 km</td><td>10h</td><td><b>48,000</b></td><td><span class="badge green">Nafasi</span></td><td><button class="btn btn-small">Book</button></td></tr>
+<tr><td>Mbeya - Iringa</td><td>280 km</td><td>3.5h</td><td><b>15,000</b></td><td><span class="badge green">Nafasi</span></td><td><button class="btn btn-small">Book</button></td></tr>
+<tr><td>Mbeya - Morogoro</td><td>600 km</td><td>9h</td><td><b>38,000</b></td><td><span class="badge green">Nafasi</span></td><td><button class="btn btn-small">Book</button></td></tr>
+<tr><td>Mbeya - Songwe</td><td>100 km</td><td>1.5h</td><td><b>10,000</b></td><td><span class="badge green">Nafasi</span></td><td><button class="btn btn-small">Book</button></td></tr>
+<tr><td>Mbeya - Tunduma</td><td>130 km</td><td>2h</td><td><b>12,000</b></td><td><span class="badge green">Nafasi</span></td><td><button class="btn btn-small">Book</button></td></tr>
+</table></div>
 
-<div class="route"><div><b>Mbeya → Dar es Salaam</b><br><span class="tag">Semi Luxury • 6:00 AM</span></div><div style="text-align:right"><div class="price">45,000 Tsh</div><span class="badge">● Nafasi Zipo</span></div></div>
+<!-- SCHEDULE -->
+<div id="schedule" class="section"><h2>🕒 Ratiba Kamili ya Kila Siku</h2>
+<table><tr><th>Basi</th><th>Njia</th><th>Ondoka</th><th>Fika</th><th>Dereva</th><th>Hali</th></tr>
+<tr><td>T-123</td><td>Mbeya - Dar</td><td>06:00</td><td>18:00</td><td>Juma K.</td><td><span class="badge green">Kwa Wakati</span></td></tr>
+<tr><td>T-456</td><td>Mbeya - Iringa</td><td>07:00</td><td>10:30</td><td>Neema S.</td><td><span class="badge yellow">Inapakia</span></td></tr>
+<tr><td>T-789</td><td>Mbeya - Arusha</td><td>05:30</td><td>17:00</td><td>Baraka M.</td><td><span class="badge green">Njiani</span></td></tr>
+<tr><td>T-321</td><td>Mbeya - Dodoma</td><td>06:30</td><td>14:30</td><td>Zawadi P.</td><td><span class="badge blue">Imeandaliwa</span></td></tr>
+<tr><td>T-654</td><td>Mbeya - Mwanza</td><td>06:00</td><td>16:00</td><td>Peter J.</td><td><span class="badge blue">Imeandaliwa</span></td></tr>
+</table></div>
 
-<div class="route"><div><b>Dar es Salaam → Mbeya</b><br><span class="tag">Luxury • 6:30 AM</span></div><div style="text-align:right"><div class="price">48,000 Tsh</div><span class="badge">● Nafasi Zipo</span></div></div>
+<!-- FLEET -->
+<div id="fleet" class="section"><h2>🚌 Mabasi Yetu - Fleet</h2><div class="grid3">
+<div class="card"><h3>🚌 T-123 - Luxury</h3><p>Dar Express • Viti 45<br>AC, Wifi, TV, Chaji<br><span class="badge green">Sokoni</span></p><div class="progress"><div style="width:92%"></div></div><small>Mafuta: 92%</small></div>
+<div class="card"><h3>🚌 T-456 - Semi Luxury</h3><p>Iringa Link • Viti 35<br>AC, Chaji<br><span class="badge yellow">Kituoni</span></p><div class="progress"><div style="width:70%"></div></div><small>Mafuta: 70%</small></div>
+<div class="card"><h3>🚌 T-789 - VIP</h3><p>Arusha Royal • Viti 28<br>AC, Wifi, Viti Laini<br><span class="badge green">Sokoni</span></p><div class="progress"><div style="width:85%"></div></div><small>Mafuta: 85%</small></div>
+<div class="card"><h3>🚌 T-321 - Coaster</h3><p>Dodoma • Viti 25<br><span class="badge blue">Matengenezo</span></p><div class="progress"><div style="width:40%"></div></div><small>Service: Kesho</small></div>
+<div class="card"><h3>🚌 T-654 - Luxury</h3><p>Mwanza • Viti 45<br><span class="badge green">Sokoni</span></p><div class="progress"><div style="width:96%"></div></div><small>Mafuta: 96%</small></div>
+<div class="card"><h3>🚌 T-987 - Semi</h3><p>Morogoro • Viti 40<br><span class="badge green">Sokoni</span></p><div class="progress"><div style="width:60%"></div></div><small>Mafuta: 60%</small></div>
+</div></div>
 
-<div class="route"><div><b>Mbeya → Iringa</b><br><span class="tag">Coaster • 7:00 AM</span></div><div style="text-align:right"><div class="price">15,000 Tsh</div><span class="badge">● Nafasi Zipo</span></div></div>
+<!-- DRIVERS -->
+<div id="drivers" class="section"><h2>👨‍✈️ Madereva & Wahudumu</h2>
+<table><tr><th>Jina</th><th>Basi</th><th>Njia</th><th>Uzoefu</th><th>Rating</th><th>Hali</th></tr>
+<tr><td>👨 Juma Kapinga</td><td>T-123</td><td>Mbeya - Dar</td><td>Miaka 12</td><td>⭐ 4.9</td><td><span class="badge green">Kazini</span></td></tr>
+<tr><td>👩 Neema Said</td><td>T-456</td><td>Mbeya - Iringa</td><td>Miaka 8</td><td>⭐ 4.8</td><td><span class="badge green">Kazini</span></td></tr>
+<tr><td>👨 Baraka Mushi</td><td>T-789</td><td>Mbeya - Arusha</td><td>Miaka 10</td><td>⭐ 5.0</td><td><span class="badge green">Kazini</span></td></tr>
+<tr><td>👩 Zawadi Paulo</td><td>T-321</td><td>Mbeya - Dodoma</td><td>Miaka 6</td><td>⭐ 4.7</td><td><span class="badge yellow">Mapumziko</span></td></tr>
+</table></div>
 
-<div class="route"><div><b>Mbeya → Songwe</b><br><span class="tag">Coaster • 8:00 AM</span></div><div style="text-align:right"><div class="price">10,000 Tsh</div><span class="badge">● Nafasi Zipo</span></div></div>
+<!-- PASSENGERS -->
+<div id="passengers" class="section"><h2>👥 Orodha ya Abiria Leo</h2>
+<input placeholder="Tafuta abiria kwa jina / namba ya tiketi...">
+<table><tr><th>Jina</th><th>Tiketi</th><th>Safari</th><th>Kiti</th><th>Simu</th><th>Hali</th></tr>
+<tr><td>Asha Mwalimu</td><td>BS-48291</td><td>Mbeya - Dar</td><td>A12</td><td>07XX XXX 111</td><td><span class="badge green">Amepanda</span></td></tr>
+<tr><td>Kelvin John</td><td>BS-48292</td><td>Mbeya - Iringa</td><td>B05</td><td>07XX XXX 222</td><td><span class="badge yellow">Anasubiri</span></td></tr>
+<tr><td>Maria Paulo</td><td>BS-48293</td><td>Mbeya - Arusha</td><td>C08</td><td>07XX XXX 333</td><td><span class="badge green">Amepanda</span></td></tr>
+</table></div>
 
-<div class="route"><div><b>Mbeya → Arusha</b><br><span class="tag">Luxury • 5:30 AM</span></div><div style="text-align:right"><div class="price">55,000 Tsh</div><span class="badge">● Nafasi Zipo</span></div></div>
+<!-- TICKETS -->
+<div id="tickets" class="section"><h2>🧾 Tiketi Zangu / Angalia Tiketi</h2>
+<div class="card" style="border:2px dashed #0f4aa8;text-align:center"><h3>🎫 TIKETI YA BUS SYSTEM</h3><p><b>Namba:</b> BS-48291 | <b>Abiria:</b> Asha Mwalimu</p><p><b>Kutoka:</b> Mbeya → <b>Kwenda:</b> Dar es Salaam</p><p><b>Tarehe:</b> 10 Dec 2026 | <b>Saa:</b> 06:00 AM | <b>Kiti:</b> A12 | <b>Basi:</b> T-123</p><p><b>Bei:</b> 45,000 Tsh | <b>Malipo:</b> ✅ Imelipwa</p><br><button class="btn btn-small">🖨️ PRINT TIKETI</button> <button class="btn btn-small btn-green">📥 PAKUA PDF</button> <button class="btn btn-small btn-red">❌ GHAIRI TIKETI</button></div>
+<input placeholder="Weka namba ya tiketi hapa kuangalia..."><button class="btn">TAFUTA TIKETI</button></div>
 
-<!-- 4. KWA NINI SISI -->
-<h2>⭐ Kwa Nini Uchague Sisi?</h2>
-<div class="flex">
-<div class="card"><h3>🛡️ Usalama Kwanza</h3><p>Madereva wazoefu, mabasi yamehakikiwa kila siku.</p></div>
-<div class="card"><h3>⏰ Kwa Wakati</h3><p>Tunaondoka kwa wakati, tunafika kwa wakati.</p></div>
-<div class="card"><h3>💺 Starehe</h3><p>Viti laini, AC, na chaji ya simu kwenye kila kiti.</p></div>
-<div class="card"><h3>💰 Bei Nafuu</h3><p>Bei za ukweli, hakuna ada zilizofichwa.</p></div>
+<!-- PAYMENT -->
+<div id="payment" class="section"><h2>💳 Malipo - Lipa Kwa Njia Yoyote</h2><div class="grid3">
+<div class="card"><h3>📱 M-PESA</h3><p>Lipa Namba: <b>07XX XXX XXX</b><br>Jina: Bus System<br><span class="badge green">Inafanya kazi</span></p><button class="btn btn-green">LIPA NA M-PESA</button></div>
+<div class="card"><h3>📱 TIGO PESA</h3><p>Lipa Namba: <b>07XX XXX XXX</b><br><span class="badge green">Inafanya kazi</span></p><button class="btn">LIPA NA TIGO PESA</button></div>
+<div class="card"><h3>📱 AIRTEL MONEY</h3><p>Lipa Namba: <b>07XX XXX XXX</b><br><span class="badge green">Inafanya kazi</span></p><button class="btn btn-red">LIPA NA AIRTEL</button></div>
+</div><br><div class="card"><h3>🏦 Benki / Kadi</h3><p>CRDB, NMB, NBC - Akaunti: <b>01XXXXXXXX</b> | Visa / Mastercard zinakubalika</p><input placeholder="Namba ya Kadi"><input placeholder="Kiasi - Tsh"><button class="btn btn-yellow">LIPA SASA</button></div></div>
+
+<!-- TRACKING -->
+<div id="tracking" class="section"><h2>📍 Fuatilia Basi Liko Wapi - LIVE</h2>
+<div class="card"><h3>🚌 Basi T-123 • Mbeya → Dar es Salaam</h3><p>📍 Sasa lipo: <b>Iringa Mjini</b> | Imepita: 280 km | Imebaki: 570 km</p><div class="progress"><div style="width:33%"></div></div><p>⏱️ Inatarajiwa kufika: <b>06:00 PM</b> | Kasi: 82 km/h | Abiria: 38/45</p><button class="btn btn-green">🔄 SASISHA MAHALI ULIPO</button></div>
+<div class="card"><h3>🚌 Basi T-789 • Mbeya → Arusha</h3><p>📍 Sasa lipo: <b>Dodoma</b> | Imepita: 480 km</p><div class="progress"><div style="width:68%"></div></div><p>⏱️ Kufika: 05:00 PM</p></div></div>
+
+<!-- PARCEL -->
+<div id="parcel" class="section"><h2>📦 Tuma Mizigo / Parcel</h2><div class="grid2">
+<div class="card"><label>Jina la Mtumaji</label><input placeholder="Jina lako"><label>Jina la Mpokeaji</label><input placeholder="Jina la mpokeaji"><label>Simu ya Mpokeaji</label><input placeholder="07XX XXX XXX"><label>Aina ya Mzigo</label><select><option>Bahasha / Barua</option><option>Mfuko Mdogo</option><option>Kartoni</option><option>Elektroniki</option><option>Chakula</option></select><label>Uzito (kg)</label><input type="number" placeholder="Mfano: 5"><label>Kutoka - Kwenda</label><select><option>Mbeya - Dar es Salaam</option><option>Mbeya - Iringa</option><option>Mbeya - Arusha</option></select><button class="btn btn-yellow">📦 TUMA MZIGO - Gharama 8,000 Tsh</button></div>
+<div class="card"><h3>📦 Fuatilia Mzigo Wako</h3><input placeholder="Weka namba ya mzigo: PZ-12345"><button class="btn">TAFUTA MZIGO</button><br><br><p><b>PZ-12345</b> - <span class="badge green">Njiani</span></p><p>Mbeya → Dar | Imepokelewa: 09:00 AM<br>Inatarajiwa: Kesho 10:00 AM</p><br><h3>💰 Bei za Mizigo</h3><p>Bahasha: 5,000 • Mfuko: 8,000 • Kartoni: 15,000 • Mzigo Mkubwa: 25,000+</p></div>
+</div></div>
+
+<!-- REPORT -->
+<div id="report" class="section"><h2>📊 Ripoti & Takwimu</h2><div class="grid3">
+<div class="card"><h3>Mauzo Wiki Hii</h3><p style="font-size:26px;color:#0f4aa8"><b>14,250,000 Tsh</b></p><p>▲ 22% kuliko wiki iliyopita</p></div>
+<div class="card"><h3>Njia Bora</h3><p><b>1.</b> Mbeya - Dar (45%)<br><b>2.</b> Mbeya - Arusha (22%)<br><b>3.</b> Mbeya - Iringa (15%)</p></div>
+<div class="card"><h3>Abiria Wapya</h3><p style="font-size:26px;color:#00b894"><b>+342</b></p><p>Mwezi huu</p></div>
+</div><br><div class="card"><h3>📈 Ripoti ya Mwezi</h3><p>Mauzo: 58M • Tiketi: 3,240 • Abiria: 28,400 • Malalamiko: 12 (Yametatuliwa 11)</p><button class="btn btn-small">📥 PAKUA RIPOTI PDF</button> <button class="btn btn-small btn-green">📥 PAKUA EXCEL</button></div>
+<div class="card"><h3>⭐ Maoni ya Wateja</h3><p>⭐⭐⭐⭐⭐ Neema - "Huduma nzuri sana!"<br>⭐⭐⭐⭐⭐ Baraka - "Nimefika kwa wakati."<br>⭐⭐⭐⭐ Zawadi - "Bei nafuu, basi safi."</p><p><b>Wastani:</b> 4.8 / 5.0 (kutoka maoni 1,240)</p></div></div>
+
+<!-- SETTINGS -->
+<div id="settings" class="section"><h2>⚙️ Mipangilio ya Kampuni</h2><div class="grid2">
+<div class="card"><label>Jina la Kampuni</label><input value="Bus System Mbeya"><label>Ofisi Kuu</label><input value="Mbeya Mjini, Karibu na Soko Kuu"><label>Simu ya Huduma</label><input value="07XX XXX XXX"><label>Barua Pepe</label><input value="info@bussystem.co.tz"><button class="btn">💾 HIFADHI MIPANGILIO</button></div>
+<div class="card"><h3>🔔 Arifa</h3><p><input type="checkbox" checked style="width:auto"> Tuma SMS abiria akibook<br><input type="checkbox" checked style="width:auto"> Arifa basi likichelewa<br><input type="checkbox" style="width:auto"> Arifa za ofa</p><br><h3>🎨 Muonekano</h3><p><button class="btn btn-small">Blue</button> <button class="btn btn-small btn-green">Green</button> <button class="btn btn-small btn-yellow">Yellow</button></p><br><button class="btn btn-red">🚪 TOKA / LOGOUT</button></div>
+</div></div>
+
+<div style="text-align:center;color:#888;font-size:13px;padding:15px">© 2026 Bus System Mbeya • Safari Salama • Starehe • Kwa Wakati • Mikoa Yote Tanzania</div>
 </div>
 
-<!-- 5. RATIBA -->
-<h2>🕒 Ratiba ya Kila Siku</h2>
-<table class="schedule">
-<tr><th>Njia</th><th>Ondoka</th><th>Fika</th></tr>
-<tr><td>Mbeya - Dar</td><td>06:00 AM</td><td>06:00 PM</td></tr>
-<tr><td>Dar - Mbeya</td><td>06:30 AM</td><td>06:30 PM</td></tr>
-<tr><td>Mbeya - Iringa</td><td>07:00 AM</td><td>10:30 AM</td></tr>
-<tr><td>Mbeya - Songwe</td><td>08:00 AM</td><td>09:30 AM</td></tr>
-<tr><td>Mbeya - Arusha</td><td>05:30 AM</td><td>05:00 PM</td></tr>
-</table>
-
-<!-- 6. GALLERY -->
-<h2>🖼️ Mabasi Yetu</h2>
-<div class="gallery">
-<div class="g1">Luxury Bus - Dar Express</div>
-<div class="g2">Semi Luxury - Mbeya Star</div>
-<div class="g3">Coaster - Iringa Link</div>
-<div class="g4">VIP Bus - Arusha Royal</div>
-</div>
-
-<!-- 7. WATEJA WANASEMA -->
-<h2>💬 Wateja Wetu Wanasema</h2>
-<div class="review"><b>⭐⭐⭐⭐⭐ Neema - Dar es Salaam</b><p>"Nilibook online, nikafika kituo nikapanda tu. Hakuna foleni. Huduma nzuri sana!"</p></div>
-<div class="review"><b>⭐⭐⭐⭐⭐ Baraka - Mbeya</b><p>"Basi safi, dereva mpole, tumefika kwa wakati. Nitabook tena."</p></div>
-<div class="review"><b>⭐⭐⭐⭐⭐ Zawadi - Iringa</b><p>"Bei nafuu na kiti kizuri. Nashukuru Bus System."</p></div>
-
-<!-- 8. KUHUSU SISI -->
-<div class="card">
-<h2>ℹ️ Kuhusu Bus System</h2>
-<p>Bus System ni kampuni ya usafiri ya kisasa kutoka Mbeya, Tanzania. Tunahudumia miji zaidi ya 15 kote nchini kwa mabasi 28 ya kisasa. Lengo letu ni kukupa safari salama, ya starehe na kwa wakati kila siku.</p>
-<br>
-<p><b>📍 Ofisi Kuu:</b> Mbeya Mjini, Karibu na Soko Kuu</p>
-<p><b>🕒 Saa za Kazi:</b> Kila siku 05:00 AM - 09:00 PM</p>
-<p><b>📞 Huduma kwa Wateja:</b> 07XX XXX XXX</p>
-</div>
-
-<button class="btn btn-yellow" onclick="document.getElementById('book').scrollIntoView()">BOOK TIKETI YAKO SASA ↑</button>
-
-</div>
-
-<footer>
-<b>🚌 BUS SYSTEM MBEYA</b>
-<p>Safari Salama • Starehe • Kwa Wakati</p>
-<p>© 2026 Bus System Mbeya. Haki zote zimehifadhiwa.</p>
-</footer>
-
+<script>
+function show(id,el){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.sidebar a').forEach(a=>a.classList.remove('active'));
+if(el) el.classList.add('active');
+window.scrollTo(0,0);
+}
+let seats=document.getElementById('seats');
+for(let i=1;i<=40;i++){
+let s=document.createElement('span');
+s.className='seat '+( [3,7,12,20,25].includes(i) ? 'taken' : 'free');
+s.innerText=i;
+s.onclick=()=>{ if(s.classList.contains('taken')) return; s.classList.toggle('selected'); };
+seats.appendChild(s);
+if(i%4==0) seats.appendChild(document.createElement('br'));
+}
+</script>
 </body>
 </html>
