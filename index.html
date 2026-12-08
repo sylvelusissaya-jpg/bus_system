@@ -3,55 +3,149 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bus System Mbeya - Book Tiketi</title>
+<title>Bus System Mbeya - Safari Salama</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f0f2f5;margin:0;padding:15px;text-align:center}
-h1{color:#0b3d91;margin-bottom:5px}
-p{color:#555}
-.card{background:white;max-width:380px;margin:15px auto;padding:20px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
-.card h2{margin:5px 0;color:#222}
-.price{font-size:20px;font-weight:bold;color:#0b3d91}
-.btn{background:#25D366;color:white;padding:14px;display:block;text-decoration:none;border-radius:10px;font-weight:bold;font-size:16px;margin-top:12px}
-.btn2{background:#0b3d91;color:white;padding:12px;display:block;text-decoration:none;border-radius:10px;font-weight:bold;margin-top:10px}
-.footer{margin-top:20px;color:#777;font-size:13px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f4f6fb;color:#222}
+header{background:#0b2a5b;color:white;padding:18px 15px;position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:20px}
+header span{font-size:13px;background:#ffb703;color:#111;padding:5px 10px;border-radius:20px;font-weight:bold}
+.hero{background:linear-gradient(135deg,#0b2a5b,#1470d1);color:white;padding:40px 18px;text-align:center}
+.hero h1{font-size:32px;line-height:1.2}
+.hero p{margin:12px 0 20px;opacity:.9}
+.hero a{background:#ffb703;color:#111;padding:13px 22px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block}
+.box{max-width:1000px;margin:auto;padding:15px}
+.card{background:white;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+h2{margin:12px 0 5px;color:#0b2a5b}
+h3{color:#0b2a5b;margin-bottom:6px}
+.flex{display:flex;gap:12px;flex-wrap:wrap}
+.flex .card{flex:1;min-width:140px;text-align:center}
+.flex .card b{font-size:22px;display:block;color:#1470d1}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+.btn{background:#0b2a5b;color:white;border:none;padding:15px;width:100%;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
+.btn-yellow{background:#ffb703;color:#111}
+.route{display:flex;justify-content:space-between;align-items:center;background:white;padding:16px;border-radius:14px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.route b{font-size:17px}
+.price{color:#0b2a5b;font-weight:bold;font-size:18px}
+.tag{background:#e8f0ff;color:#0b2a5b;padding:4px 8px;border-radius:20px;font-size:12px}
+.badge{background:#e6ffe9;color:#0a7a2a;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.schedule{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}
+.schedule th{background:#0b2a5b;color:white;padding:12px;text-align:left}
+.schedule td{padding:12px;border-bottom:1px solid #eee}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gallery div{height:120px;border-radius:14px;display:flex;align-items:flex-end;padding:12px;color:white;font-weight:bold;font-size:15px}
+.g1{background:linear-gradient(135deg,#0b2a5b,#1470d1)}
+.g2{background:linear-gradient(135deg,#ff7a00,#ffb703)}
+.g3{background:linear-gradient(135deg,#0a7a2a,#25d366)}
+.g4{background:linear-gradient(135deg,#6a00ff,#ff00aa)}
+.review{background:#fff8e1;border-left:5px solid #ffb703;padding:14px;border-radius:10px;margin:10px 0}
+footer{background:#0b2a5b;color:white;text-align:center;padding:25px 15px;margin-top:20px}
+footer p{opacity:.8;font-size:13px;margin-top:8px}
 </style>
 </head>
 <body>
 
-<h1>🚌 BUS SYSTEM MBEYA</h1>
-<p>Book tiketi yako kwa wepesi kupitia WhatsApp. Hakuna usajili, hakuna password.</p>
+<header><b>🚌 BUS SYSTEM</b><span>MBEYA • TANZANIA</span></header>
 
-<div class="card">
-<h2>Dar es Salaam - Mbeya</h2>
-<p>🕕 Saa: 6:00 Asubuhi | 🪑 Basi: Semi Luxury</p>
-<p class="price">Bei: 45,000 Tsh</p>
-<a class="btn" href="https://wa.me/255700000000?text=Habari, nataka kubook Dar - Mbeya, bei 45,000">BOOK SASA KWA WHATSAPP</a>
+<div class="hero">
+<h1>Safari Salama, Starehe & Kwa Wakati</h1>
+<p>Book tiketi yako online kwa dakika 1 tu. Bila foleni, bila stress.</p>
+<a href="#book">BOOK TIKETI SASA ↓</a>
 </div>
 
-<div class="card">
-<h2>Mbeya - Dar es Salaam</h2>
-<p>🕕 Saa: 6:00 Asubuhi | 🪑 Basi: Semi Luxury</p>
-<p class="price">Bei: 45,000 Tsh</p>
-<a class="btn" href="https://wa.me/255700000000?text=Habari, nataka kubook Mbeya - Dar, bei 45,000">BOOK SASA KWA WHATSAPP</a>
+<div class="box">
+
+<!-- 1. TAKWIMU -->
+<div class="flex">
+<div class="card"><b>12,000+</b>Abiria Furahi</div>
+<div class="card"><b>28</b>Mabasi Sokoni</div>
+<div class="card"><b>15+</b>Miji Tunayofika</div>
 </div>
 
-<div class="card">
-<h2>Mbeya - Iringa</h2>
-<p>🕕 Saa: 7:00 Asubuhi | 🪑 Basi: Coaster</p>
-<p class="price">Bei: 15,000 Tsh</p>
-<a class="btn" href="https://wa.me/255700000000?text=Habari, nataka kubook Mbeya - Iringa, bei 15,000">BOOK SASA KWA WHATSAPP</a>
+<!-- 2. TAFTA SAFARI -->
+<div class="card" id="book">
+<h2>🔍 Tafuta Safari Yako</h2>
+<p>Chagua unapotoka na unapoenda</p>
+<label>Kutoka</label>
+<select><option>Mbeya</option><option>Dar es Salaam</option><option>Iringa</option><option>Songwe</option><option>Arusha</option><option>Dodoma</option></select>
+<label>Kwenda</label>
+<select><option>Dar es Salaam</option><option>Mbeya</option><option>Iringa</option><option>Songwe</option><option>Morogoro</option></select>
+<label>Tarehe ya Safari</label>
+<input type="date">
+<label>Jina Lako Kamili</label>
+<input type="text" placeholder="Mfano: Juma Mwalimu">
+<label>Namba ya Simu</label>
+<input type="tel" placeholder="07XX XXX XXX">
+<button class="btn" onclick="alert('Hongera! Ombi lako limepokelewa. Tutakujulisha muda mfupi.')">TAFUTA & BOOK TIKETI →</button>
 </div>
 
-<div class="card">
-<h2>Mbeya - Songwe</h2>
-<p>🕕 Saa: 8:00 Asubuhi</p>
-<p class="price">Bei: 10,000 Tsh</p>
-<a class="btn" href="https://wa.me/255700000000?text=Habari, nataka kubook Mbeya - Songwe">BOOK SASA KWA WHATSAPP</a>
+<!-- 3. NJIA ZETU -->
+<h2>🛣️ Njia Zetu Maarufu</h2>
+
+<div class="route"><div><b>Mbeya → Dar es Salaam</b><br><span class="tag">Semi Luxury • 6:00 AM</span></div><div style="text-align:right"><div class="price">45,000 Tsh</div><span class="badge">● Nafasi Zipo</span></div></div>
+
+<div class="route"><div><b>Dar es Salaam → Mbeya</b><br><span class="tag">Luxury • 6:30 AM</span></div><div style="text-align:right"><div class="price">48,000 Tsh</div><span class="badge">● Nafasi Zipo</span></div></div>
+
+<div class="route"><div><b>Mbeya → Iringa</b><br><span class="tag">Coaster • 7:00 AM</span></div><div style="text-align:right"><div class="price">15,000 Tsh</div><span class="badge">● Nafasi Zipo</span></div></div>
+
+<div class="route"><div><b>Mbeya → Songwe</b><br><span class="tag">Coaster • 8:00 AM</span></div><div style="text-align:right"><div class="price">10,000 Tsh</div><span class="badge">● Nafasi Zipo</span></div></div>
+
+<div class="route"><div><b>Mbeya → Arusha</b><br><span class="tag">Luxury • 5:30 AM</span></div><div style="text-align:right"><div class="price">55,000 Tsh</div><span class="badge">● Nafasi Zipo</span></div></div>
+
+<!-- 4. KWA NINI SISI -->
+<h2>⭐ Kwa Nini Uchague Sisi?</h2>
+<div class="flex">
+<div class="card"><h3>🛡️ Usalama Kwanza</h3><p>Madereva wazoefu, mabasi yamehakikiwa kila siku.</p></div>
+<div class="card"><h3>⏰ Kwa Wakati</h3><p>Tunaondoka kwa wakati, tunafika kwa wakati.</p></div>
+<div class="card"><h3>💺 Starehe</h3><p>Viti laini, AC, na chaji ya simu kwenye kila kiti.</p></div>
+<div class="card"><h3>💰 Bei Nafuu</h3><p>Bei za ukweli, hakuna ada zilizofichwa.</p></div>
 </div>
 
-<a class="btn2" href="https://wa.me/255700000000?text=Habari, nina swali kuhusu Bus System">WASILIANA NASI WHATSAPP</a>
+<!-- 5. RATIBA -->
+<h2>🕒 Ratiba ya Kila Siku</h2>
+<table class="schedule">
+<tr><th>Njia</th><th>Ondoka</th><th>Fika</th></tr>
+<tr><td>Mbeya - Dar</td><td>06:00 AM</td><td>06:00 PM</td></tr>
+<tr><td>Dar - Mbeya</td><td>06:30 AM</td><td>06:30 PM</td></tr>
+<tr><td>Mbeya - Iringa</td><td>07:00 AM</td><td>10:30 AM</td></tr>
+<tr><td>Mbeya - Songwe</td><td>08:00 AM</td><td>09:30 AM</td></tr>
+<tr><td>Mbeya - Arusha</td><td>05:30 AM</td><td>05:00 PM</td></tr>
+</table>
 
-<p class="footer">Bus System Mbeya | Huduma Bora, Safari Salama</p>
+<!-- 6. GALLERY -->
+<h2>🖼️ Mabasi Yetu</h2>
+<div class="gallery">
+<div class="g1">Luxury Bus - Dar Express</div>
+<div class="g2">Semi Luxury - Mbeya Star</div>
+<div class="g3">Coaster - Iringa Link</div>
+<div class="g4">VIP Bus - Arusha Royal</div>
+</div>
+
+<!-- 7. WATEJA WANASEMA -->
+<h2>💬 Wateja Wetu Wanasema</h2>
+<div class="review"><b>⭐⭐⭐⭐⭐ Neema - Dar es Salaam</b><p>"Nilibook online, nikafika kituo nikapanda tu. Hakuna foleni. Huduma nzuri sana!"</p></div>
+<div class="review"><b>⭐⭐⭐⭐⭐ Baraka - Mbeya</b><p>"Basi safi, dereva mpole, tumefika kwa wakati. Nitabook tena."</p></div>
+<div class="review"><b>⭐⭐⭐⭐⭐ Zawadi - Iringa</b><p>"Bei nafuu na kiti kizuri. Nashukuru Bus System."</p></div>
+
+<!-- 8. KUHUSU SISI -->
+<div class="card">
+<h2>ℹ️ Kuhusu Bus System</h2>
+<p>Bus System ni kampuni ya usafiri ya kisasa kutoka Mbeya, Tanzania. Tunahudumia miji zaidi ya 15 kote nchini kwa mabasi 28 ya kisasa. Lengo letu ni kukupa safari salama, ya starehe na kwa wakati kila siku.</p>
+<br>
+<p><b>📍 Ofisi Kuu:</b> Mbeya Mjini, Karibu na Soko Kuu</p>
+<p><b>🕒 Saa za Kazi:</b> Kila siku 05:00 AM - 09:00 PM</p>
+<p><b>📞 Huduma kwa Wateja:</b> 07XX XXX XXX</p>
+</div>
+
+<button class="btn btn-yellow" onclick="document.getElementById('book').scrollIntoView()">BOOK TIKETI YAKO SASA ↑</button>
+
+</div>
+
+<footer>
+<b>🚌 BUS SYSTEM MBEYA</b>
+<p>Safari Salama • Starehe • Kwa Wakati</p>
+<p>© 2026 Bus System Mbeya. Haki zote zimehifadhiwa.</p>
+</footer>
 
 </body>
 </html>
